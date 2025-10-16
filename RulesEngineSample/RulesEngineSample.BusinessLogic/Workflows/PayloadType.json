@@ -1,0 +1,40 @@
+[
+  {
+    "WorkflowName": "PayloadType",
+    "WorkflowBusinessSource": "Stacy B in ERP Management Department",
+    "WorkflowEffectiveDate": "2025-01-01",
+    "WorkflowSunsetDate": null, //no known sunset date for this workflow
+    "WorkflowExplanation": "Per Stacy B, we need a way to identify if an Outbound ERP payload is an Order or a Purchase Order, by setting the appropriate value as the Payload Type.",
+    "Rules": [
+      {
+        "RuleName": "DeterminePayloadType",
+        "RuleBusinessSource": "Stacy B in ERP Management Department",
+        "RuleExplanation": "Use the value of the incoming payload's PayloadType property to determine what type of Payload Type has been received.",
+        "Enabled": true,
+        "SuccessEvent": "PayloadTypeSuccess",
+        "ErrorMessage": "The payload type could not be determined.",
+        "Operator": "OrElse",
+        "Rules": [
+          {
+            "RuleName": "IsOrderPayloadType",
+            "RuleBusinessSource": "Stacy B in ERP Management Department",
+            "RuleExplanation": "The incoming PayloadType property value will be 'order' if this is an Order - outbound PayloadType should be set to 'O'.",
+            "Enabled": true,
+            "ErrorMessage": "The payload is not of Order type.",
+            "RuleExpressionType": "LambdaExpression",
+            "Expression": "input1.PayloadType == \"order\""
+          },
+          {
+            "RuleName": "IsPurchaseOrderPayloadType",
+            "RuleBusinessSource": "Clarified by Bob M of Acme External Payloads as of 10/15/2025.",
+            "RuleExplanation": "The incoming PayloadType value for a PO will be 'purchaseorder' - vs. 'po' or 'purchase order' - outbound PayloadType should be set to 'P'.",
+            "Enabled": true,
+            "ErrorMessage": "The payload is not of Purchase Order type.",
+            "RuleExpressionType": "LambdaExpression",
+            "Expression": "input1.PayloadType == \"purchaseorder\""
+          }
+        ]
+      }
+    ]
+  }
+]

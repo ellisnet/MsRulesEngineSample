@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="SampleFiles\Sample_IncomingPayload.json" />
+    <None Remove="SampleFiles\Sample_IncomingPayload_no_payload_type.json" />
+    <None Remove="SampleFiles\Sample_IncomingPayload_Order.json" />
+    <None Remove="SampleFiles\Sample_IncomingPayload_PurchaseOrder.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="SampleFiles\Sample_IncomingPayload_no_payload_type.json" />
+    <EmbeddedResource Include="SampleFiles\Sample_IncomingPayload_Order.json" />
+    <EmbeddedResource Include="SampleFiles\Sample_IncomingPayload_PurchaseOrder.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentAssertions" Version="7.2.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.0.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RulesEngineSample.Core\RulesEngineSample.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>$(MSBuildProjectName.Replace(" ", "_").Replace(".BusinessLogic", ""))</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Workflows\PayloadType.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Workflows\PayloadType.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Helpers\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="RulesEngine" Version="6.0.0" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,16 @@
+{
+    "id": 12,
+    "source": "ExternalSystem",
+    "payloadType":  "purchaseorder",
+    "customerId": "J147548",
+    "lineItems": [
+        {
+            "lineNumber": 1,
+            "item": "Standard gang box"
+        },
+        {
+            "lineNumber": 2,
+            "item": "Hallway light fixture"
+        }
+    ]
+}
